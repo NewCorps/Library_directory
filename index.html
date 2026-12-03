@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Book Directory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>📚 Library Directory</h1>
+            <p>Discover, organize, and manage your library collection.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- DASHBOARD -->
+        <section class="dashboard">
+            <div class="stat-card">
+                <h3>Total Books</h3>
+                <p id="totalBooks">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Available</h3>
+                <p id="availableBooks">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Borrowed</h3>
+                <p id="borrowedBooks">0</p>
+            </div>
+        </section>
+
+        <!-- SEARCH AND FILTER -->
+        <section class="toolbar">
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search title, author, or ISBN..."
+            >
+
+            <select id="categoryFilter">
+                <option value="">All Categories</option>
+                <option value="Fiction">Fiction</option>
+                <option value="Science">Science</option>
+                <option value="Technology">Technology</option>
+                <option value="History">History</option>
+                <option value="Education">Education</option>
+            </select>
+
+            <button id="addBookBtn" class="primary-btn">
+                + Add Book
+            </button>
+
+        </section>
+
+        <!-- BOOK DIRECTORY -->
+        <section>
+            <div class="section-heading">
+                <h2>Book Collection</h2>
+                <span id="resultCount">0 books</span>
+            </div>
+
+            <div id="bookContainer" class="book-grid"></div>
+
+            <p id="emptyMessage" class="empty-message" hidden>
+                No books found.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- ADD / UPDATE MODAL -->
+    <div id="bookModal" class="modal" hidden>
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Book</h2>
+                <button id="closeModalBtn" class="close-btn"
+                    aria-label="Close">&times;</button>
+            </div>
+
+            <form id="bookForm">
+
+                <input type="hidden" id="bookId">
+
+                <label for="title">Book Title</label>
+                <input type="text" id="title" required maxlength="150">
+
+                <label for="author">Author</label>
+                <input type="text" id="author" required maxlength="100">
+
+                <label for="isbn">ISBN</label>
+                <input type="text" id="isbn" required maxlength="30">
+
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Fiction">Fiction</option>
+                    <option value="Science">Science</option>
+                    <option value="Technology">Technology</option>
+                    <option value="History">History</option>
+                    <option value="Education">Education</option>
+                </select>
+
+                <label for="year">Publication Year</label>
+                <input type="number" id="year" min="1000" max="9999" required>
+
+                <label for="status">Book Status</label>
+                <select id="status" required>
+                    <option value="Available">Available</option>
+                    <option value="Borrowed">Borrowed</option>
+                </select>
+
+                <div class="form-buttons">
+                    <button type="submit" class="primary-btn">
+                        Save Book
+                    </button>
+
+                    <button type="button" id="cancelBtn" class="secondary-btn">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>Library Book Directory System &copy; 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
